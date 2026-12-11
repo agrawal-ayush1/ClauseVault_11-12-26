@@ -1,0 +1,6 @@
+{
+  "name": "ClauseVault",
+  "description": "Citation-grounded enterprise RAG workbench for HR, Legal, and Compliance PDF policies and contracts with local embeddings and out-of-scope guardrails.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

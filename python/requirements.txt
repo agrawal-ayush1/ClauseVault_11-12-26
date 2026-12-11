@@ -1,0 +1,11 @@
+# ClauseVault Python Ingestion & Local RAG Dependencies
+# Note: python/ingest.py runs out-of-the-box with Python 3.11+ standard library
+# using the local 512-dim signed random-projection TF-IDF/n-gram embedder.
+# Install the optional packages below for standalone CLI PDF parsing and transformer embeddings:
+
+pypdf>=4.3.0
+google-genai>=1.0.0
+
+# Optional neural local embeddings backend (--backend sentence-transformers):
+# sentence-transformers>=3.0.0
+# faiss-cpu>=1.8.0
