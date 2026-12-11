@@ -36,6 +36,7 @@ export default function App() {
   const [sourceTab, setSourceTab] = useState<'passages' | 'page'>('passages');
   const [selectedPage, setSelectedPage] = useState<number>(1);
   const [sourceExpanded, setSourceExpanded] = useState<boolean>(false);
+  const [inspectNonce, setInspectNonce] = useState<number>(0);
 
   const [isUploading, setIsUploading] = useState(false);
   const [isReindexing, setIsReindexing] = useState(false);
@@ -271,6 +272,7 @@ export default function App() {
         setHighlightedChunkId(data.citations[0].chunkId);
         setHighlightedQuote(data.citations[0].quote);
         setSelectedPage(data.citations[0].pageNumbers[0] ?? 1);
+        setInspectNonce((n) => n + 1);
       } else if (data.retrievedPassages.length > 0) {
         setHighlightedChunkId(data.retrievedPassages[0].chunk_id);
         setHighlightedQuote(null);
@@ -301,6 +303,7 @@ export default function App() {
     setHighlightedQuote(citation.quote);
     setSelectedPage(citation.pageNumbers[0] ?? 1);
     setSourceTab('passages');
+    setInspectNonce((n) => n + 1);
   };
 
   const handlePageReferenceClick = (messageId: string, pageNum: number) => {
@@ -328,6 +331,7 @@ export default function App() {
       setSelectedPage(pageNum);
       setSourceTab('page');
     }
+    setInspectNonce((n) => n + 1);
   };
 
   const handleRunEvaluation = async (cases: EvalCase[]) => {
@@ -471,6 +475,8 @@ export default function App() {
               document={activeDocDetail}
               messages={currentMessages}
               activeMessageId={activeMessage?.id ?? null}
+              highlightedChunkId={highlightedChunkId}
+              highlightedQuote={highlightedQuote}
               isQuerying={isQuerying}
               onSendQuestion={handleSendQuestion}
               onSelectMessage={(id) => {
@@ -492,6 +498,7 @@ export default function App() {
               activeMessage={activeMessage}
               highlightedChunkId={highlightedChunkId}
               highlightedQuote={highlightedQuote}
+              inspectNonce={inspectNonce}
               activeTab={sourceTab}
               selectedPage={selectedPage}
               expanded={sourceExpanded}
@@ -503,6 +510,7 @@ export default function App() {
                   (c) => c.chunkId === chunkId,
                 );
                 setHighlightedQuote(cit?.quote ?? null);
+                setInspectNonce((n) => n + 1);
               }}
               onToggleExpand={() => setSourceExpanded((prev) => !prev)}
             />

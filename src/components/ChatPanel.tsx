@@ -13,6 +13,8 @@ interface ChatPanelProps {
   document: DocumentDetail | null;
   messages: ChatMessage[];
   activeMessageId: string | null;
+  highlightedChunkId: string | null;
+  highlightedQuote: string | null;
   isQuerying: boolean;
   onSendQuestion: (question: string) => Promise<void>;
   onSelectMessage: (messageId: string) => void;
@@ -57,6 +59,8 @@ export function ChatPanel({
   document,
   messages,
   activeMessageId,
+  highlightedChunkId,
+  highlightedQuote,
   isQuerying,
   onSendQuestion,
   onSelectMessage,
@@ -253,6 +257,11 @@ export function ChatPanel({
                                 cit.pageNumbers.length === 1
                                   ? `Page ${cit.pageNumbers[0]}`
                                   : `Pages ${cit.pageNumbers.join(', ')}`;
+                              const isActiveCitation =
+                                isSelected &&
+                                highlightedChunkId === cit.chunkId &&
+                                highlightedQuote === cit.quote;
+
                               return (
                                 <button
                                   key={`${msg.id}-cit-${cIdx}`}
@@ -261,15 +270,29 @@ export function ChatPanel({
                                     e.stopPropagation();
                                     onCitationClick(msg.id, cit);
                                   }}
-                                  className="w-full text-left p-2.5 rounded bg-slate-50 hover:bg-blue-50/50 border border-slate-200/80 hover:border-blue-900/30 transition-colors"
+                                  className={`w-full text-left p-2.5 rounded border transition-colors ${
+                                    isActiveCitation
+                                      ? 'bg-amber-50/70 border-amber-400/80 ring-1 ring-amber-300/60'
+                                      : 'bg-slate-50 hover:bg-blue-50/50 border-slate-200/80 hover:border-blue-900/30'
+                                  }`}
                                 >
                                   <div className="flex items-center justify-between gap-2 text-xs font-mono tabular-nums text-blue-900">
                                     <span className="font-medium">
                                       {pagesStr} · {cit.chunkId}
                                     </span>
-                                    <span className="inline-flex items-center gap-1 text-slate-500">
+                                    <span
+                                      className={`inline-flex items-center gap-1 ${
+                                        isActiveCitation
+                                          ? 'text-blue-900 font-medium'
+                                          : 'text-slate-500'
+                                      }`}
+                                    >
                                       <BookOpen className="w-3 h-3" />
-                                      <span>Inspect source</span>
+                                      <span>
+                                        {isActiveCitation
+                                          ? 'Highlighted in source'
+                                          : 'Inspect source'}
+                                      </span>
                                     </span>
                                   </div>
                                   <p className="mt-1 text-xs text-slate-700 leading-relaxed">

@@ -102,7 +102,7 @@ ${question}
 Return strictly valid JSON matching the schema. If the exact answer is not explicitly present in the retrieved passages above, set found=false and answer="${NOT_FOUND_MESSAGE}".`;
 
   const response = await ai.models.generateContent({
-    model: 'gemini-4-hydrogen',
+    model: 'gemini-3.8-flash',
     contents: userPrompt,
     config: {
       systemInstruction: GROUNDED_SYSTEM_INSTRUCTION,
